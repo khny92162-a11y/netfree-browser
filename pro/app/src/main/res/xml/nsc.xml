@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trust the system CAs, user-installed CAs, and NetFree's public root CAs bundled in the app
+     (res/raw/netfree_ca, downloaded from netfree.link at build time). Traffic still goes through NetFree. -->
+<network-security-config>
+	<base-config cleartextTrafficPermitted="true">
+		<trust-anchors>
+			<certificates src="system" />
+			<certificates src="user" />
+			<certificates src="@raw/netfree_ca" />
+		</trust-anchors>
+	</base-config>
+</network-security-config>
