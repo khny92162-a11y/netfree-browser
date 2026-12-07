@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="app_name">דפדפן נטפרי</string>
+	<string name="hint">כתובת או חיפוש</string>
+	<string name="ssl_bad">החיבור נדחה: התעודה לא של האתר ולא של נטפרי.</string>
+	<string name="dl_start">ההורדה התחילה</string>
+	<string name="m_home">דף הבית</string>
+	<string name="m_desktop">מצב מחשב</string>
+	<string name="m_share">שיתוף</string>
+	<string name="m_find">רענון</string>
+	<string name="m_fwd">קדימה</string>
+</resources>
