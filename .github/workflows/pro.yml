@@ -1,0 +1,34 @@
+name: pro
+on:
+  push:
+    paths: ["pro/**", ".github/workflows/pro.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pro
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10.2" }
+      - name: NetFree public CAs
+        run: |
+          mkdir -p app/src/main/res/raw
+          curl -fsSL https://netfree.link/cacert/united/x2/root_ca_x2_bundle.crt > /tmp/a.pem
+          curl -fsSL https://netfree.link/cacert/united/root_ca_bundle.crt > /tmp/b.pem
+          cat /tmp/a.pem /tmp/b.pem | sed 's/\r//' > app/src/main/res/raw/netfree_ca.pem
+          grep -c "BEGIN CERTIFICATE" app/src/main/res/raw/netfree_ca.pem
+          for f in /tmp/a.pem /tmp/b.pem; do openssl crl2pkcs7 -nocrl -certfile $f | openssl pkcs7 -print_certs -noout; done
+      - run: gradle :app:assembleRelease
+      - run: |
+          mkdir out && cp app/build/outputs/apk/release/*.apk out/netfree-browser-pro.apk
+          cd out && git init -q && git checkout -q -b apk-pro
+          git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add . && git commit -qm apk
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk-pro
